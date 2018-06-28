@@ -7,7 +7,7 @@
 
 Name:       %{?scl_prefix}nodejs-has-color
 Version:    0.1.7
-Release:    5%{?dist}
+Release:    6%{?dist}
 Summary:    Detects whether a terminal supports color
 License:    MIT
 URL:        https://github.com/sindresorhus/has-color
@@ -20,7 +20,7 @@ BuildArch:  noarch
 %if 0%{?fedora} >= 19
 ExclusiveArch: %{nodejs_arches} noarch
 %else
-ExclusiveArch: %{ix86} x86_64 %{arm} noarch
+ExclusiveArch: %{nodejs_arches} noarch
 %endif
 
 BuildRequires:  %{?scl_prefix}nodejs-devel
@@ -60,6 +60,9 @@ cp -pr package.json index.js \
 %{nodejs_sitelib}/has-color
 
 %changelog
+* Mon May 28 2018 Zuzana Svetlikova <zsvetlik@redhat.com> - 0.1.7-6
+- Resolves: RHBZ#1543198, rebuild for multiarch
+
 * Tue Feb 16 2016 Zuzana Svetlikova <zsvetlik@redhat.com> - 0.1.7-5
 - Use macro in -runtime dependency
 
